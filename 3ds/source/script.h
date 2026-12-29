@@ -1,4 +1,4 @@
-// Screenshot-script mode (build with `make script`): replays tokens from sdmc:/3ds/Holdfast/script.txt.
+// Screenshot-script mode (build with `make script`): replays tokens from sdmc:/3ds/Mousetide/script.txt.
 // Tokens, spelled as in tests/host_run.c: wN, A B U D L R S E RT LT, shot:NAME, set:..., quit.
 // Also, 3DS only: H<key> holds a key until R<key> releases it (HB ... RB), and set:event=N starts event N, set:match lays a day board for a merge, a chest, a toss and a heart, set:burst puts a Rat King at the wall, set:tips=on / off turns the coach tips on (as the title's Tips item: nothing seen yet) or off (a script run starts with tips off, so the scripts of the milestones before the coach behave as they did), set:reward / set:place / set:place=ice / set:over put the game on the reward choice (three fixed offers), on placing a Gun Cat II or an Iceberg Cat II, or on game over with some stats, set:art=N shows an art sample on the bottom screen (1 the guide idle and talking, 2 the logo, 3 the guide at 2.4x, 0 off).
 // A line starting with '#' is a comment.
@@ -9,8 +9,8 @@
 // shot:NAME captures the next frame drawn after the token (so it shows every token before it, set: included):
 // that frame's framebuffers are noted at C3D_FrameEnd and saved once the following C3D_FrameBegin has waited for
 // the GPU to finish them. A shot holds the script for two frames.
-#ifndef HOLDFAST_SCRIPT_H
-#define HOLDFAST_SCRIPT_H
+#ifndef GAME_SCRIPT_H
+#define GAME_SCRIPT_H
 
 #include <stdint.h>
 #include <stdbool.h>

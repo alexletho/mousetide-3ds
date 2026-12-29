@@ -1,11 +1,11 @@
-# Holdfast for 3DS, milestone 4: menus, audio and polish — design
+# Mousetide for 3DS, milestone 4: menus, audio and polish — design
 
 Date: 2026-12-06. Status: draft for the owner's approval.
 Parent design: `docs/superpowers/specs/2026-12-03-3ds-port-design.md` (approved). This document narrows its milestone 4 ("Menus, audio and polish. Title, How to Play, reward choice, game over, the guide's tips, music and sound mixer, and a stress-test pass."). Where the two disagree, this one wins for milestone 4 only.
 
 ## Intent and why
 
-Milestones 1–3 made the field look and move like a real 3DS game, but everything around it is still milestone 1 scaffolding: plain text menus, a silent game, no guide, no title logo. Milestone 4 finishes the port so it can be played start to finish as a complete game: it sounds like Holdfast, the menus look like they belong with the new art, the guide teaches a new player as on the GBA, and 60 fps is measured on the console rather than assumed.
+Milestones 1–3 made the field look and move like a real 3DS game, but everything around it is still milestone 1 scaffolding: plain text menus, a silent game, no guide, no title logo. Milestone 4 finishes the port so it can be played start to finish as a complete game: it sounds like Mousetide, the menus look like they belong with the new art, the guide teaches a new player as on the GBA, and 60 fps is measured on the console rather than assumed.
 
 ## Goals
 
@@ -14,7 +14,7 @@ Milestones 1–3 made the field look and move like a real 3DS game, but everythi
 3. **Title:** the new logo on the top screen over a living scene (the field with cats idling, the sea moving, the scenery and lighting), with the "scores to beat" list kept.
 4. **The guide and its tips:** the GBA's coach ported in full: the guide character with a speech bubble on the bottom screen, the same tips at the same moments (welcome, doors and windows, each enemy type's first night, the first iceberg, the first-move hint, and the rest of the GBA's coach list), text typing out, A for next, SELECT to turn tips off, the "seen" bits saved. Event announcements always show, even with tips off, as on the GBA.
 5. **Floating feedback on the top screen:** short words over the field, as the parent design says ("+3 moves", "Earthquake!" and similar), for the messages that are about something happening on the field. Other messages stay on the bottom screen.
-6. **Stress build:** a separate `.3dsx` that runs a scripted worst-case night (240 mice at 4x, Storm or Festival, a Rat King burst), records frame times and writes them to `sdmc:/3ds/Holdfast/stress.txt` for the owner to send back. The shipped build is unaffected.
+6. **Stress build:** a separate `.3dsx` that runs a scripted worst-case night (240 mice at 4x, Storm or Festival, a Rat King burst), records frame times and writes them to `sdmc:/3ds/Mousetide/stress.txt` for the owner to send back. The shipped build is unaffected.
 
 ## Non-goals
 
@@ -37,7 +37,7 @@ From the parent design, unchanged: animation that hurts readability, slowdown at
 - **Target console:** the owner's New 2DS XL (New 3DS family: the second CPU core and the faster clock are available). The stress file also logs audio buffer underruns and the audio thread's time, since the emulator cannot show crackle.
 
 - **Git (owner's instruction):** no commits, no new branch, no merge, no push, no stash, no `git add`. All milestone 4 work stays uncommitted in the working tree on top of milestone 3 (branch `3ds-milestone-2`, `cd1cc1b`). Each step's diff is saved as a patch in the git-ignored `.superpowers/` folder, as in milestone 3.
-- 3DS only; never touch `../Holdfast` or `../HoldfastCore`; the art tool's `Sources/HoldfastCore` and `Sources/HoldfastArt` are read-only (new Swift in `Sources/Art3DS`); `make test` stays green and the GBA ROM unchanged; build with `3ds/tools/build.sh` (and `script`), host tests with `make test3ds`, art with `make art3ds`; emulator checks with `3ds/tools/emu_run.sh`.
+- 3DS only; never touch the iOS projects; the art tool's `Sources/GameCore` and `Sources/GameArt` are read-only (new Swift in `Sources/Art3DS`); `make test` stays green and the GBA ROM unchanged; build with `3ds/tools/build.sh` (and `script`), host tests with `make test3ds`, art with `make art3ds`; emulator checks with `3ds/tools/emu_run.sh`.
 - **Legal:** all sound comes from our own synth (a port of `source/music.c` and `source/sfx.c`), all art from the art tool, text in the console's system font.
 - **Idle setting:** "blinking only" stays the default; the title scene follows the same setting as the field.
 

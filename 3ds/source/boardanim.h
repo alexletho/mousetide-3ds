@@ -12,8 +12,8 @@
 // frame while playing. Mover.start is then the frame on which the mover is first drawn at t == 0 (phaseT == delay),
 // and PopMark.frame the first frame drawn with the pop. `quake` is set here but counted down by the caller, once
 // every frame (the GBA's main loop), not by boardanim_step.
-#ifndef HOLDFAST_BOARDANIM_H
-#define HOLDFAST_BOARDANIM_H
+#ifndef GAME_BOARDANIM_H
+#define GAME_BOARDANIM_H
 
 #include <stdint.h>
 #include <stdbool.h>

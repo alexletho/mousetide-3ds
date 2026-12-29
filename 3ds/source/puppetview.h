@@ -1,6 +1,6 @@
 // Draws puppets (rig.h) with citro2d from the parts atlas, romfs:/gfx/parts.t3x.
-#ifndef HOLDFAST_PUPPETVIEW_H
-#define HOLDFAST_PUPPETVIEW_H
+#ifndef GAME_PUPPETVIEW_H
+#define GAME_PUPPETVIEW_H
 
 #include "rig.h"
 

@@ -3,8 +3,8 @@
 // the scissor's x (flipped) and screen x along its y (flipped). This is the formula to hand to
 // C3D_SetScissor(GPU_SCISSOR_NORMAL, left, top, right, bottom); it is checked against the emulator's picture
 // (3ds/tools/scenery.txt), and this is the one place to fix if the clip shows elsewhere.
-#ifndef HOLDFAST_SCISSOR_H
-#define HOLDFAST_SCISSOR_H
+#ifndef GAME_SCISSOR_H
+#define GAME_SCISSOR_H
 
 typedef struct { int left, top, right, bottom; } ScissorRect;
 

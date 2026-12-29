@@ -1,7 +1,7 @@
 // Sound effects on the GBA's built-in sound chip, no samples needed:
 // a soft wave-table voice for melodies, two square voices for harmony and accents, and noise for hits.
-#ifndef HOLDFAST_SFX_H
-#define HOLDFAST_SFX_H
+#ifndef GAME_SFX_H
+#define GAME_SFX_H
 
 enum {
     SFX_CURSOR, SFX_PICK, SFX_SWAP, SFX_NOPE, SFX_MATCH, SFX_BUILD, SFX_UPGRADE, SFX_BONUS,

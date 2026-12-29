@@ -1,7 +1,7 @@
 // Which rig draws which piece: platform-free, so the host tests check every table (rigdata.c holds the
 // rigs; PARTS_COUNT in rigdata.h is the parts atlas's size).
-#ifndef HOLDFAST_RIGS_H
-#define HOLDFAST_RIGS_H
+#ifndef GAME_RIGS_H
+#define GAME_RIGS_H
 
 #include "game.h"
 #include "rig.h"

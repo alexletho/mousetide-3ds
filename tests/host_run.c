@@ -1,6 +1,6 @@
 // Desktop preview: runs the GBA game code on a computer and renders the GBA screen to images,
 // following the GBA's mode-0 display rules (tiled BGs, 8bpp sprites, priorities, window darkening,
-// semi-transparent sprites). Not an emulator: it only understands what Holdfast uses.
+// semi-transparent sprites). Not an emulator: it only understands what Mousetide uses.
 //
 // Usage: host_run <outdir> <script tokens...>
 //   wN = wait N frames, A B U D L R = keys, S = START, E = SELECT, RT/LT = shoulder buttons,

@@ -1,4 +1,4 @@
-# Holdfast 3DS milestone 4: menus, audio and polish — Implementation Plan
+# Mousetide 3DS milestone 4: menus, audio and polish — Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - **No git writes (owner's instruction):** no commits, no new branch, no merge, no push, no stash, no `git add`. Everything stays uncommitted on `3ds-milestone-2` (`cd1cc1b`) on top of milestone 3. Each task ends with `bash .superpowers/m4/snap.sh <N>` (task 1 diffs against milestone 3's final state).
-- 3DS only. Never touch `../Holdfast` or `../HoldfastCore`. The art tool's `Sources/HoldfastCore` and `Sources/HoldfastArt` are read-only; new Swift goes in `tools/asset-generator/Sources/Art3DS`.
+- 3DS only. Never touch the iOS projects. The art tool's `Sources/GameCore` and `Sources/GameArt` are read-only; new Swift goes in `tools/asset-generator/Sources/Art3DS`.
 - `source/game.c` / `game.h` and every file under `source/` are not changed; `make` and `make test` stay green (GBA ROM unchanged).
 - Build with `3ds/tools/build.sh` and `3ds/tools/build.sh script` (never devkitPro make directly: the path has spaces); host tests `make test3ds`; art `make art3ds`. Builds warning-free.
 - Emulator: `3ds/tools/emu_run.sh --fresh <script> <outdir>` (`EMU_WAIT_TENTHS` for long runs); the first launch often times out: retry up to 3 times, then report the check as deferred. Scripts need `A w45` after New Game.
@@ -103,7 +103,7 @@ AudioStats audio_stats(void);
 
 - [ ] **Step 1: Failing tests:** `test_session_song` (title → MUS_DAY; day → MUS_DAY; night on a non-boss day → MUS_NIGHT; night on a boss day → MUS_KING; game over → MUS_NONE); `test_audio_queue_overflow` (Review Focus 5: push 300 commands without popping: no crash, push reports full; after popping, the last pushed AQ_MUSIC and AQ_*_ON settings are not lost — settings and music commands are coalesced so the newest always survives); `test_audio_pause_resume` (Review Focus 1, on the synth via the queue: pause → render gives silence and does not advance the music position; resume → continues from the same position with no sample jump > 1/8 full scale).
 - [ ] **Step 2:** fail; **Step 3:** implement; **Step 4:** tests and both builds pass.
-- [ ] **Step 5: Emulator:** run `m2_run.txt` and `m3_run.txt` (no crash, frame readout unchanged within 0.5 ms with audio on); in script mode, `audio.c` also writes the first 10 s of mixer output to `sdmc:/3ds/Holdfast/audio_dump.wav` — copy it out and check it is a valid 32 kHz stereo WAV with the day tune audible (non-silent, peak < full scale). Record the audio thread time.
+- [ ] **Step 5: Emulator:** run `m2_run.txt` and `m3_run.txt` (no crash, frame readout unchanged within 0.5 ms with audio on); in script mode, `audio.c` also writes the first 10 s of mixer output to `sdmc:/3ds/Mousetide/audio_dump.wav` — copy it out and check it is a valid 32 kHz stereo WAV with the day tune audible (non-silent, peak < full scale). Record the audio thread time.
 - [ ] **Step 6:** `bash .superpowers/m4/snap.sh 3`
 
 ### Task 4: Art — the guide and the title logo (sample first, no stop)
@@ -114,7 +114,7 @@ AudioStats audio_stats(void);
 
 **Interfaces:**
 - Produces: `RIG_GUIDE` (rig id), `void puppet_guide_pose(PuppetPose *p, uint32_t frame, bool talking, uint32_t seed)` (blink, a gentle bob; talking: mouth/head bob while text types), the `ui_logo` image (about 300×90 at 1x), drawn at 0.5 from 2x art.
-- The guide keeps the GBA guide's identity (whatever `ui_guide.png` and the GBA guide art show: the character, not the pixels) redrawn in the puppet style; the logo spells "Holdfast" in an original lettering with a small cat/wall motif.
+- The guide keeps the GBA guide's identity (whatever `ui_guide.png` and the GBA guide art show: the character, not the pixels) redrawn in the puppet style; the logo spells "Mousetide" in an original lettering with a small cat/wall motif.
 
 - [ ] **Step 1: Failing test:** `test_rig_guide` (the rig loads, every part's pivot lies inside its image, a talking pose differs from a quiet pose at the same frame).
 - [ ] **Step 2:** fail; **Step 3:** draw the art (`make art3ds`), add the pose. **Step 4:** tests and both builds pass.
@@ -200,15 +200,15 @@ float floattext_alpha(const FloatText *t, uint32_t frame);
 
 **Files:**
 - Create: `3ds/source/stress.c/h`, `3ds/tools/m4_run.txt`
-- Modify: `3ds/tools/build.sh` (a `stress` mode producing `holdfast_stress.3dsx`, `-DSTRESS`), `3ds/Makefile` if needed, `3ds/source/app.c` (`#ifdef STRESS` hooks only)
+- Modify: `3ds/tools/build.sh` (a `stress` mode producing `mousetide_stress.3dsx`, `-DSTRESS`), `3ds/Makefile` if needed, `3ds/source/app.c` (`#ifdef STRESS` hooks only)
 
 **Interfaces:**
 - Consumes: everything above; the script machinery's scenario setup (`set:crowd`, `set:event:…`, `set:burst`, `set:bosslane`, …).
-- Stress run (as the GBA's: day 70, a full board of level III–IV cats, tips off, music on): 20 s at each night speed (1x, 2x, 4x) under Storm, then 20 s at 4x under Festival, with a Rat King burst every 5 s and the crowd kept at 240 mice. Per phase it records frames, CPU ms (min, mean, max, 95th percentile), GPU ms (mean, max), frames over 16.7 ms, live particles (mean, max), audio underruns and audio thread ms (mean, max). It writes `sdmc:/3ds/Holdfast/stress.txt` (plain text, one phase per block, a header with the build date and FX_CAP) and then shows "Stress test done — send stress.txt" on the bottom screen.
+- Stress run (as the GBA's: day 70, a full board of level III–IV cats, tips off, music on): 20 s at each night speed (1x, 2x, 4x) under Storm, then 20 s at 4x under Festival, with a Rat King burst every 5 s and the crowd kept at 240 mice. Per phase it records frames, CPU ms (min, mean, max, 95th percentile), GPU ms (mean, max), frames over 16.7 ms, live particles (mean, max), audio underruns and audio thread ms (mean, max). It writes `sdmc:/3ds/Mousetide/stress.txt` (plain text, one phase per block, a header with the build date and FX_CAP) and then shows "Stress test done — send stress.txt" on the bottom screen.
 
 - [ ] **Step 1: Failing test:** `test_stress_report_format` (host: the report formatter given fixed numbers produces the exact expected text, including all fields above).
 - [ ] **Step 2:** fail; **Step 3:** implement stress mode; **Step 4:** tests, both normal builds and `build.sh stress` pass, warning-free; the shipped `.3dsx` contains no stress code (`arm-none-eabi-nm` on the normal `.elf` shows no `stress_` symbols).
 - [ ] **Step 5:** run the stress build in the emulator; copy `stress.txt` out; all CPU maxima under 14 ms on the emulator readout. If not, lower `FX_CAP` / weather rates (never rules, mice or cats), re-run, record the numbers.
 - [ ] **Step 6:** `m4_run.txt`: title with logo, every menu, a new game with the coach tips, a day with a merge (floating "+N moves" if a bonus), chest, toss, undo, an event start (floating name, announcement), a night at 4x, game over; check every shot by eye against the readability anti-goal. `m1_run.txt`, `m2_run.txt`, `m3_run.txt` still run.
-- [ ] **Step 7:** write the console checklist into the report: milestone 3's checklist (effects page, merge, toss into the sea, 4x Storm night with a Rat King, lane warning, frame times) plus: sound and music on/off from the pause menu (and that music is silent when sound is off), the three songs (title/day, night, Rat King night), closing the lid mid-tune and opening it, the HOME menu and back, every menu by touch, the tips on a fresh save (delete `save.dat` first or turn tips back on), and running `holdfast_stress.3dsx` then sending `sdmc:/3ds/Holdfast/stress.txt`.
+- [ ] **Step 7:** write the console checklist into the report: milestone 3's checklist (effects page, merge, toss into the sea, 4x Storm night with a Rat King, lane warning, frame times) plus: sound and music on/off from the pause menu (and that music is silent when sound is off), the three songs (title/day, night, Rat King night), closing the lid mid-tune and opening it, the HOME menu and back, every menu by touch, the tips on a fresh save (delete `save.dat` first or turn tips back on), and running `mousetide_stress.3dsx` then sending `sdmc:/3ds/Mousetide/stress.txt`.
 - [ ] **Step 8:** `bash .superpowers/m4/snap.sh 9`

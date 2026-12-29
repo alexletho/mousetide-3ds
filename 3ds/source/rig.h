@@ -1,8 +1,8 @@
 // Puppets: characters drawn in parts (the parts atlas in 3ds/gfx and the tables in rigdata.c).
 // A Pose moves parts by role, relative to where they rest; rig_solve turns it into where each part's image is
 // drawn. Platform-free, so the host tests check the maths.
-#ifndef HOLDFAST_RIG_H
-#define HOLDFAST_RIG_H
+#ifndef GAME_RIG_H
+#define GAME_RIG_H
 
 #include <stdbool.h>
 #include <stdint.h>

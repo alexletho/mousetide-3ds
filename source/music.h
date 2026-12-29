@@ -1,6 +1,6 @@
 // Quiet background music (Direct Sound A), separate from the sound effects. See music.c.
-#ifndef HOLDFAST_MUSIC_H
-#define HOLDFAST_MUSIC_H
+#ifndef GAME_MUSIC_H
+#define GAME_MUSIC_H
 
 enum { MUS_NONE, MUS_DAY, MUS_NIGHT, MUS_KING, MUS_COUNT };
 

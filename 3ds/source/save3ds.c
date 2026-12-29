@@ -156,3 +156,8 @@ int save3ds_read(const char *path, Session *s) {
     if (r != SAVE_OK) session_init(s);
     return r;
 }
+
+int save3ds_read_or_old(const char *path, const char *oldPath, Session *s) {
+    int r = save3ds_read(path, s);
+    return r == SAVE_MISSING ? save3ds_read(oldPath, s) : r;
+}

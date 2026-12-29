@@ -1,7 +1,7 @@
 // Turns what the game already reports (the board's pops, the night's combat events) into effects, and clears them
 // when the screen changes. Called by session_frame after boardanim/nightanim. Platform-free (host-tested).
-#ifndef HOLDFAST_FXFEED_H
-#define HOLDFAST_FXFEED_H
+#ifndef GAME_FXFEED_H
+#define GAME_FXFEED_H
 
 #include <stdint.h>
 #include "boardanim.h"

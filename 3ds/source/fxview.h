@@ -1,6 +1,6 @@
 // Draws the effects layer (fx.h) with citro2d from the fx atlas, romfs:/gfx/fx.t3x.
-#ifndef HOLDFAST_FXVIEW_H
-#define HOLDFAST_FXVIEW_H
+#ifndef GAME_FXVIEW_H
+#define GAME_FXVIEW_H
 
 #include <stdint.h>
 #include "fx.h"

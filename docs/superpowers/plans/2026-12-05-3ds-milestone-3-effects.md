@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - **No git writes (owner's instruction):** no commits, no new branch, no merge, no push, no stash, no `git add`. All work stays uncommitted in the working tree on `3ds-milestone-2` (`cd1cc1b`). Every task ends by saving its snapshot with `bash .superpowers/m3/snap.sh <N>` (written by the controller before Task 1): it records the task's patch for review and undo.
-- 3DS only. Never touch `../Holdfast` or `../HoldfastCore`. The art tool's `Sources/HoldfastCore` and `Sources/HoldfastArt` are read-only; new Swift goes in `tools/asset-generator/Sources/Art3DS`.
+- 3DS only. Never touch the iOS projects. The art tool's `Sources/GameCore` and `Sources/GameArt` are read-only; new Swift goes in `tools/asset-generator/Sources/Art3DS`.
 - `source/game.c` / `game.h` are not changed; `make` and `make test` stay green (GBA ROM unchanged).
 - Build with `3ds/tools/build.sh` and `3ds/tools/build.sh script` (never devkitPro make directly: the path has spaces); host tests `make test3ds`; art `make art3ds` (`ART3DS_PREVIEW=<absolute png>` for a preview sheet). Builds warning-free.
 - Emulator: `3ds/tools/emu_run.sh --fresh <script> <outdir>`; the first launch often times out: retry up to 3 times, then report the check as deferred.
@@ -97,7 +97,7 @@ void fxview_overlay(uint32_t color, float alpha);         // full top-screen rec
 ```
 - Sprite names in the fx sheet (become `fx_fx_<name>_idx`): one per `FXP_*` kind (`spark, dust, coin, snow, confetti, rain, firefly, leaf, glow, star, heart`), and flipbook frames `poof_0..5`, `splash_0..5`, `merge_0..4`, `chest_0..5`, `dust_0..4`; plus `ring` (Tower pulse), `muzzle` (Gun flash), `crack` (Earthquake), `moon`, `fog`, `lantern`, `banner` (layers for Tasks 6–8).
 
-- [ ] **Step 1:** Draw them in `Effects.swift` in the puppets' style (soft, ink-outlined poof cloud and splash crown; white-gold merge star burst; coin burst; dust puff), white where they get tinted (spark, glow, confetti). `make art3ds` with `ART3DS_PREVIEW=<Holdfast folder>/art-m3-fx-preview.png`; look at the preview.
+- [ ] **Step 1:** Draw them in `Effects.swift` in the puppets' style (soft, ink-outlined poof cloud and splash crown; white-gold merge star burst; coin burst; dust puff), white where they get tinted (spark, glow, confetti). `make art3ds` with `ART3DS_PREVIEW=<Mousetide folder>/art-m3-fx-preview.png`; look at the preview.
 - [ ] **Step 2:** Implement `fxview.c`: particles drawn with rotation, size `s0→s1` and alpha `a0→a1` over life; `add` particles with additive blending (citro3d `C3D_AlphaBlend` add, restored after); flips by frame index.
 - [ ] **Step 3:** `3ds/tools/build.sh` and `build.sh script` warning-free; `make test3ds`, `make test` pass.
 - [ ] **Step 4:** `bash .superpowers/m3/snap.sh 2`
@@ -134,7 +134,7 @@ float weather_flash(const Weather *w, uint32_t frame);       // 0..0.35 white ov
 - [ ] **Step 2:** `make test3ds` → fails.
 - [ ] **Step 3:** Implement `fxfeed.c`, `weather.c` (Storm only for now; other events return without spawning), session wiring (`fx_step` once per frame), fieldview: shake offset applied to everything drawn on the top screen, particles drawn after tiles and mice in prio order, flashes last.
 - [ ] **Step 4:** `make test3ds`, `make test`, both builds pass.
-- [ ] **Step 5:** `3ds/tools/m3_sample.txt`: a day with a merge (shots mid-flash and after the stars), a Storm night with deaths (poofs, rain, one lightning flash). Run it; check the shots by eye; copy the best to `<Holdfast folder>/art-m3-sample-*.png`.
+- [ ] **Step 5:** `3ds/tools/m3_sample.txt`: a day with a merge (shots mid-flash and after the stars), a Storm night with deaths (poofs, rain, one lightning flash). Run it; check the shots by eye; copy the best to `<Mousetide folder>/art-m3-sample-*.png`.
 - [ ] **Step 6:** `bash .superpowers/m3/snap.sh 3`
 
 ### Task 4: Day actions and milestone 2 leftovers

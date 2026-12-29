@@ -1,4 +1,5 @@
 #if defined(STRESS) || defined(STRESS_HOST)
+#include "name.h"
 #include "stress.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -58,7 +59,7 @@ int stress_format(char *out, size_t n, const char *date, int fxCap, bool audio, 
     out[0] = 0;
 #define PUT(...) do { if (len < n) { int w_ = snprintf(out + len, n - len, __VA_ARGS__); if (w_ > 0) len += (size_t)w_; } } while (0)
 #define STAT(label, st) PUT("  " label ": min %.1f  mean %.1f  max %.1f  p95 %.1f\n", (double)(st).min, (double)(st).mean, (double)(st).max, (double)(st).p95)
-    PUT("Holdfast stress test\nbuild: %s   FX_CAP: %d\naudio: %s\n", date, fxCap, audio ? "ok" : NO_SOUND);
+    PUT(GAME_NAME " stress test\nbuild: %s   FX_CAP: %d\naudio: %s\n", date, fxCap, audio ? "ok" : NO_SOUND);
     PUT("ms per frame: logic = input, game, effects and night steps; draw = building the draw commands; frame = logic + draw\n");
     PUT("loop period = one pass of the loop (a refresh is 16.7 ms); missed refresh = period over %.1f ms\n", (double)STRESS_MISSED_MS);
     for (int i = 0; i < count; i++) {
@@ -184,7 +185,7 @@ static C2D_Text t[4];
 void stress_draw_init(C2D_Font font) {   // before the frame loop: the messages are parsed once, not inside a frame
     buf = C2D_TextBufNew(256);
     C2D_TextFontParse(&t[0], font, buf, "Stress test done \xE2\x80\x94 send stress.txt");
-    C2D_TextFontParse(&t[1], font, buf, "(sdmc:/3ds/Holdfast/stress.txt)");
+    C2D_TextFontParse(&t[1], font, buf, "(" GAME_DIR "/stress.txt)");
     C2D_TextFontParse(&t[2], font, buf, "Could not write stress.txt");
     C2D_TextFontParse(&t[3], font, buf, "Is the SD card writable?");
     for (int i = 0; i < 4; i++) C2D_TextOptimize(&t[i]);

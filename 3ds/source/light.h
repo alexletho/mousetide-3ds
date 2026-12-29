@@ -1,7 +1,7 @@
 // Day, dusk and night as one number: how dark the room is (0 day ... 1 night), and what the field looks like at that
 // level (the tint's colour, the lanterns' and the cats' glows). Platform-free: pure functions of the frame number.
-#ifndef HOLDFAST_LIGHT_H
-#define HOLDFAST_LIGHT_H
+#ifndef GAME_LIGHT_H
+#define GAME_LIGHT_H
 
 #include <stdbool.h>
 #include <stdint.h>

@@ -1,6 +1,6 @@
 // The GBA's sound-effect note tables (sfx_data.c), shared with the synth.
-#ifndef HOLDFAST_SFX_DATA_H
-#define HOLDFAST_SFX_DATA_H
+#ifndef GAME_SFX_DATA_H
+#define GAME_SFX_DATA_H
 
 #include <stdint.h>
 #include "sfx.h"

@@ -1,4 +1,5 @@
 // Host tests for the stress run (3ds/source/stress.c): the accumulator, the report text, and the scripted run's phases.
+#include "../3ds/source/name.h"
 #include "stress.h"
 #include <stdio.h>
 #include <string.h>
@@ -18,7 +19,7 @@ static void test_stress_report_format(void) {
     static char out[4096];
     int n = stress_format(out, sizeof out, "Dec  8 2026", 600, true, ph, 2);
     const char *want =
-        "Holdfast stress test\n"
+        GAME_NAME " stress test\n"
         "build: Dec  8 2026   FX_CAP: 600\n"
         "audio: ok\n"
         "ms per frame: logic = input, game, effects and night steps; draw = building the draw commands; frame = logic + draw\n"
@@ -50,7 +51,7 @@ static void test_stress_report_format(void) {
 
     n = stress_format(out, sizeof out, "Dec  8 2026", 600, false, ph, 1);
     want =
-        "Holdfast stress test\n"
+        GAME_NAME " stress test\n"
         "build: Dec  8 2026   FX_CAP: 600\n"
         "audio: no sound (NDSP unavailable)\n"
         "ms per frame: logic = input, game, effects and night steps; draw = building the draw commands; frame = logic + draw\n"

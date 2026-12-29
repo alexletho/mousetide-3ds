@@ -1,8 +1,8 @@
 // Plain 3DS menu screens (Milestone 4 polishes them): the title, pause, How to Play, the reward choice, the
 // placement prompt and game over. They only draw from the Session; the touch buttons and the message banner
 // come from dash_draw_controls, drawn after these.
-#ifndef HOLDFAST_MENUS_H
-#define HOLDFAST_MENUS_H
+#ifndef GAME_MENUS_H
+#define GAME_MENUS_H
 
 #include <stdbool.h>
 #include <stddef.h>

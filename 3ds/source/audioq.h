@@ -5,8 +5,8 @@
 // and are dropped, and counted, when it is full. Everything else is "latest wins": music, the sound and music
 // on/off settings, and pause/resume each live in one mailbox slot that a newer command overwrites in place, so
 // they can never be lost or crowded out by a flood of sound effects. Nobody ever waits for anybody.
-#ifndef HOLDFAST_AUDIOQ_H
-#define HOLDFAST_AUDIOQ_H
+#ifndef GAME_AUDIOQ_H
+#define GAME_AUDIOQ_H
 
 #include <stdbool.h>
 #include <stdint.h>

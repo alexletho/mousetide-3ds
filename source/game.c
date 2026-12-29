@@ -1,4 +1,4 @@
-// Holdfast rules in C (GBA version).
+// Mousetide rules in C (GBA version).
 #include "game.h"
 #include <string.h>
 

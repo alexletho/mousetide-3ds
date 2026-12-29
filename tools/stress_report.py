@@ -1,4 +1,4 @@
-# Reads the stress ROM's results from an emulator save file: python3 tools/stress_report.py holdfast_stress.sav
+# Reads the stress ROM's results from an emulator save file: python3 tools/stress_report.py mousetide_stress.sav
 import sys, struct, os
 p = sys.argv[1]
 if not os.path.exists(p): print("no save file"); sys.exit(1)

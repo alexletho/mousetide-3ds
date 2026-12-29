@@ -10,6 +10,7 @@
 //
 // Without NDSP (ndspInit fails when there is no DSP firmware dump) audio_available() is false and everything else is a
 // no-op. In the script build the thread then still runs on a timer, so the mixer output can be dumped.
+#include "name.h"
 #include "audio.h"
 #include "audioq.h"
 #include <3ds.h>
@@ -45,8 +46,8 @@ static uint32_t statMax, statSum, statCount, statUnderruns;   // render time in 
 
 #ifdef SCRIPT
 #define DUMP_SECONDS 10
-#define DUMP_PATH "sdmc:/3ds/Holdfast/audio_dump.wav"
-#define STATS_PATH "sdmc:/3ds/Holdfast/audio_stats.txt"
+#define DUMP_PATH GAME_DIR "/audio_dump.wav"
+#define STATS_PATH GAME_DIR "/audio_stats.txt"
 static int16_t *dump;       // the first DUMP_SECONDS of mixer output, interleaved stereo
 static uint32_t dumpFrames;
 

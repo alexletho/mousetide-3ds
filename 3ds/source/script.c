@@ -1,5 +1,6 @@
 #ifdef SCRIPT
 #include "script.h"
+#include "name.h"
 #include <3ds.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,7 +8,7 @@
 #include <sys/stat.h>
 #include "../../tests/scenarios.h"
 
-#define DIR_BASE "sdmc:/3ds/Holdfast"
+#define DIR_BASE GAME_DIR
 #define MAX_TOKENS 512
 
 static char *text;                 // the script file, split in place into tokens

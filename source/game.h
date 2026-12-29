@@ -1,8 +1,8 @@
-// Holdfast game rules in portable C (no GBA dependencies).
+// Mousetide game rules in portable C (no GBA dependencies).
 // Fixed-point everywhere: positions are Q16 tiles, enemy health is Q8 points, time is frames (60 per second),
 // and the player's hearts are counted in HALF hearts (10 = 5 hearts).
-#ifndef HOLDFAST_GAME_H
-#define HOLDFAST_GAME_H
+#ifndef GAME_GAME_H
+#define GAME_GAME_H
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -13,16 +13,16 @@
 #define WALL_ROW (-1)
 #define MAX_TIER 4
 // Mice alive at once; more wait out at sea until there is room. The GBA's 96 keeps a busy night inside its
-// 128 hardware sprites and its CPU; the 3DS (built with HOLDFAST_3DS) draws each mouse as one citro2d sprite
+// 128 hardware sprites and its CPU; the 3DS (built with GAME_3DS) draws each mouse as one citro2d sprite
 // and holds 240. Mouse indexes are stored in bytes, so 255 at most.
-#ifdef HOLDFAST_3DS
+#ifdef GAME_3DS
 #define MAX_ENEMIES 240
 #else
 #define MAX_ENEMIES 96
 #endif
 #define MAX_PLAN 512            // mice per night: 2.5 x day + 3 keeps growing up to day ~200
 #define MAX_EVENTS 256
-#ifdef HOLDFAST_3DS
+#ifdef GAME_3DS
 #define MAX_CEVENTS 256         // combat events in one step: more mice, more of them
 #else
 #define MAX_CEVENTS 96

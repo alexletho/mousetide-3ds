@@ -1,7 +1,7 @@
 // 3DS sound and music: the platform-free synth (synth.c) rendered by a thread on the second core into one NDSP
 // stereo channel. The main thread only pushes commands into a lock-free queue (audioq.h) and never waits for audio.
-#ifndef HOLDFAST_AUDIO_H
-#define HOLDFAST_AUDIO_H
+#ifndef GAME_AUDIO_H
+#define GAME_AUDIO_H
 
 #include <stdbool.h>
 #include <stdint.h>

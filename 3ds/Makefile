@@ -32,7 +32,7 @@ include $(DEVKITARM)/3ds_rules
 #     - icon.png
 #     - <libctru folder>/default_icon.png
 #---------------------------------------------------------------------------------
-TARGET		:=	holdfast
+TARGET		:=	mousetide
 BUILD		:=	build
 SOURCES		:=	source
 DATA		:=	data
@@ -50,7 +50,7 @@ CFLAGS	:=	-g -Wall -O2 -mword-relocations \
 			-ffunction-sections \
 			$(ARCH)
 
-CFLAGS	+=	$(INCLUDE) -D__3DS__ -DHOLDFAST_3DS $(DEFINES)
+CFLAGS	+=	$(INCLUDE) -D__3DS__ -DGAME_3DS $(DEFINES)
 
 CXXFLAGS	:= $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++11
 
@@ -69,7 +69,7 @@ LIBDIRS	:= $(CTRULIB)
 #---------------------------------------------------------------------------------
 # no real need to edit anything past this point unless you need to add additional
 # rules for different file extensions
-APP_TITLE		:=	Holdfast
+APP_TITLE		:=	Mousetide
 APP_DESCRIPTION	:=	Cats vs mice
 APP_AUTHOR		:=	alexletho
 ICON			:=	icon.png
@@ -171,13 +171,13 @@ endif
 all: $(BUILD) $(GFXBUILD) $(DEPSDIR) $(ROMFS_T3XFILES) $(T3XHFILES)
 	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile
 
-# The screenshot-script build: its own build dir and holdfast_script.3dsx, with -DSCRIPT.
+# The screenshot-script build: its own build dir and $(TARGET)_script.3dsx, with -DSCRIPT.
 script:
-	@$(MAKE) --no-print-directory BUILD=build-script TARGET=holdfast_script DEFINES=-DSCRIPT
+	@$(MAKE) --no-print-directory BUILD=build-script TARGET=$(TARGET)_script DEFINES=-DSCRIPT
 
-# The stress build: holdfast_stress.3dsx with -DSTRESS (3ds/source/stress.c), a scripted worst-case run that writes stress.txt.
+# The stress build: $(TARGET)_stress.3dsx with -DSTRESS (3ds/source/stress.c), a scripted worst-case run that writes stress.txt.
 stress:
-	@$(MAKE) --no-print-directory BUILD=build-stress TARGET=holdfast_stress DEFINES=-DSTRESS
+	@$(MAKE) --no-print-directory BUILD=build-stress TARGET=$(TARGET)_stress DEFINES=-DSTRESS
 
 $(BUILD):
 	@mkdir -p $@
@@ -195,7 +195,7 @@ endif
 #---------------------------------------------------------------------------------
 clean:
 	@echo clean ...
-	@rm -fr $(BUILD) build-script build-stress holdfast_stress.3dsx holdfast_stress.smdh holdfast_stress.elf $(TARGET).3dsx $(TARGET).smdh $(TARGET).elf holdfast_script.3dsx holdfast_script.smdh holdfast_script.elf $(GFXBUILD)
+	@rm -fr $(BUILD) build-script build-stress $(TARGET)_stress.3dsx $(TARGET)_stress.smdh $(TARGET)_stress.elf $(TARGET).3dsx $(TARGET).smdh $(TARGET).elf $(TARGET)_script.3dsx $(TARGET)_script.smdh $(TARGET)_script.elf $(GFXBUILD)
 
 #---------------------------------------------------------------------------------
 $(GFXBUILD)/%.t3x	$(BUILD)/%.h	:	%.t3s

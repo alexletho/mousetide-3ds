@@ -1,6 +1,6 @@
 // The rig tables: every puppet's parts, pivots and roles, matching the parts atlas in 3ds/gfx.
-#ifndef HOLDFAST_RIGDATA_H
-#define HOLDFAST_RIGDATA_H
+#ifndef GAME_RIGDATA_H
+#define GAME_RIGDATA_H
 
 #include "rig.h"
 

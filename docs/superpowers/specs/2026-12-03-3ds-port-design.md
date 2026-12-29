@@ -1,10 +1,10 @@
-# Holdfast for 3DS: design
+# Mousetide for 3DS: design
 
 Date: 2026-12-03. Status: approved by the owner.
 
 ## Intent
 
-Port Holdfast (the GBA cats-vs-mice match-3 tower defense in this repo) to the owner's **New Nintendo 2DS XL** as 3DS homebrew. The owner wants it to look and feel like a step up from the GBA version, not just run on the bigger console:
+Port Mousetide (the GBA cats-vs-mice match-3 tower defense in this repo) to the owner's **New Nintendo 2DS XL** as 3DS homebrew. The owner wants it to look and feel like a step up from the GBA version, not just run on the bigger console:
 
 - **Smooth HD graphics** (chosen over crisp pixel art in the mockups).
 - **All character art redrawn from scratch**, built in parts so it can be animated richly (not the GBA drawings upscaled).
@@ -89,7 +89,6 @@ tools/asset-generator/
   romfs/             generated textures and data bundled into the .3dsx
 ```
 
-The repo is named `holdfast-gba`. The owner may want to rename it to `holdfast` on GitHub; the code doesn't depend on the name.
 
 ### Screens
 
@@ -135,7 +134,7 @@ The repo is named `holdfast-gba`. The owner may want to rename it to `holdfast` 
 
 The approved mockups were `art-style-v2.html` (look) and `bottom-screen-v2.html` (dashboard, option A); they have since been removed from the repository.
 
-- **Art3DS:** a new Swift executable in `tools/asset-generator`. It reuses the existing drawing toolkit (`Pen`, shapes, colors in HoldfastCore) but none of the GBA drawings.
+- **Art3DS:** a new Swift executable in `tools/asset-generator`. It reuses the existing drawing toolkit (`Pen`, shapes, colors in GameCore) but none of the GBA drawings.
 - **Parts:** every character is drawn as separate parts, each with a pivot point. They are rendered at 2× (for example 64 px for a 32 px cell) with soft anti-aliased edges, then packed into atlases. In game they are drawn at half size with linear filtering, so parts stay crisp when rotated or squashed.
 - **Rig data:** Art3DS also writes a generated C file with each character's parts, their draw order, rest positions and pivots.
 - **Visual identity carried over:**
@@ -216,7 +215,7 @@ A small animation system moves parts with easing curves, springs, and per-instan
 
 ### Saving
 
-- **Location:** one file on the SD card at `sdmc:/3ds/Holdfast/save.dat`.
+- **Location:** one file on the SD card at `sdmc:/3ds/Mousetide/save.dat`.
 - **Contents:** a header with a magic number, a version and a checksum. Then the settings (tips, sound, music), the "scores to beat" runs, and the current game (the shared `Game` struct).
 - **When it's written:** at the same moments the GBA version saves.
 - **Damaged file:** if the checksum fails, the game starts fresh, as on GBA.
@@ -233,7 +232,7 @@ A small animation system moves parts with easing curves, springs, and per-instan
 - `make test` (the rules tests) keeps passing unchanged, and the GBA build is unchanged.
 - **Host tests:** 3DS-side logic that doesn't need hardware gets tests that run on the Mac: dashboard text, animation timing, and the save format round trip.
 - **On a computer:** the owner approved installing Azahar (an open-source 3DS emulator) on the Mac. Every build is checked there first: screenshots of both screens, scripted input, and frame times for the stress night. Emulator speed is only a rough guide; 60 fps is confirmed on the console.
-- **On the console:** the owner tests at the end of each milestone, with a short checklist. They copy the `.3dsx` to the SD card under `/3ds/`. The stress build writes its frame-time results to a file on the SD card (`sdmc:/3ds/Holdfast/stress.txt`) for the owner to send back.
+- **On the console:** the owner tests at the end of each milestone, with a short checklist. They copy the `.3dsx` to the SD card under `/3ds/`. The stress build writes its frame-time results to a file on the SD card (`sdmc:/3ds/Mousetide/stress.txt`) for the owner to send back.
 
 ### Milestones
 

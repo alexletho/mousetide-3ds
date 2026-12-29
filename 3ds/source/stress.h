@@ -1,12 +1,12 @@
-// The stress build (`3ds/tools/build.sh stress` -> holdfast_stress.3dsx, -DSTRESS): a scripted 80 s run that measures frame
-// cost and audio under the worst case the game can reach, and writes sdmc:/3ds/Holdfast/stress.txt for the owner to send back.
+// The stress build (`3ds/tools/build.sh stress` -> mousetide_stress.3dsx, -DSTRESS): a scripted 80 s run that measures frame
+// cost and audio under the worst case the game can reach, and writes sdmc:/3ds/Mousetide/stress.txt for the owner to send back.
 // The run, as the GBA's: day 70, a full board of level III-IV cats, tips off, sound and music on; 20 s at each night speed
 // (1x, 2x, 4x) under Storm, then 20 s at 4x under Festival (active from the phase's start, with its night-start confetti), a Rat King
 // burst every 5 s, the crowd kept at 240 mice. The player's keys and touches are ignored during the run (HOME still exits).
 // All of it is platform-free except stress_draw_done; the shipped build compiles none of this (stress.c is empty without
 // -DSTRESS, and the host tests build it with -DSTRESS_HOST).
-#ifndef HOLDFAST_STRESS_H
-#define HOLDFAST_STRESS_H
+#ifndef GAME_STRESS_H
+#define GAME_STRESS_H
 
 #include <stdbool.h>
 #include <stddef.h>

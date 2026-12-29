@@ -1,8 +1,8 @@
-# Holdfast 3DS, Milestone 1 (Toolchain and Skeleton) Implementation Plan
+# Mousetide 3DS, Milestone 1 (Toolchain and Skeleton) Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A `.3dsx` that plays a full Holdfast run on the 3DS with placeholder art. It runs the real rules, shows the field on the top screen and a working dashboard on the bottom screen, and supports buttons, touch buttons and saving.
+**Goal:** A `.3dsx` that plays a full Mousetide run on the 3DS with placeholder art. It runs the real rules, shows the field on the top screen and a working dashboard on the bottom screen, and supports buttons, touch buttons and saving.
 
 **Architecture:**
 - The shared rules (`source/game.c`) and shared texts (`source/texts.c`, extracted from the GBA front end) are compiled into the 3DS build.
@@ -17,7 +17,7 @@
 ## Global Constraints
 
 - The GBA build must keep producing the same ROM behavior and passing its tests (`make`, `make test` in the repo root).
-- No changes to the iOS project (`../Holdfast`, `../HoldfastCore`).
+- No changes to the iOS project.
 - Top screen 400×240, bottom screen 320×240. Board: 7 columns × 5 rows of 32 px cells (224×160), centred horizontally (x 88..311), under the castle wall (about 22 px). Side strips are 88 px each.
 - Same button mapping as GBA:
   - A: pick / put down
@@ -29,7 +29,7 @@
   - A at night: change speed
 - Touch buttons duplicate actions.
 - Text uses the console system font, loaded at run time (`C2D_FontLoadSystem`). No font file is shipped.
-- Output is a `.3dsx` for the Homebrew Launcher. Save file: `sdmc:/3ds/Holdfast/save.dat`.
+- Output is a `.3dsx` for the Homebrew Launcher. Save file: `sdmc:/3ds/Mousetide/save.dat`.
 - All art comes from our generator. No Nintendo code or assets in the repo.
 - Placeholder sound in this milestone: a no-op audio interface that milestone 4 fills in.
 
@@ -110,13 +110,13 @@ git commit -m "Move game texts to texts.c so the 3DS port can share them"
 
 **Files:**
 - Create: `3ds/Makefile`. Start from devkitPro's `3ds-examples` template (`/opt/devkitpro/examples/3ds/templates/application/Makefile` if present, otherwise the libctru template). Set:
-  - `TARGET := holdfast`, `SOURCES := source`, `GRAPHICS := gfx`, `ROMFS := romfs`, `GFXBUILD := $(ROMFS)/gfx`
-  - `APP_TITLE := Holdfast`, `APP_DESCRIPTION := Cats vs mice`, `APP_AUTHOR := alexletho`
+  - `TARGET := mousetide`, `SOURCES := source`, `GRAPHICS := gfx`, `ROMFS := romfs`, `GFXBUILD := $(ROMFS)/gfx`
+  - `APP_TITLE := Mousetide`, `APP_DESCRIPTION := Cats vs mice`, `APP_AUTHOR := alexletho`
   - `LIBS := -lcitro2d -lcitro3d -lctru -lm`
-  - `script` target: rebuilds with `CFLAGS += -DSCRIPT` into `build-script/` and `holdfast_script.3dsx`.
+  - `script` target: rebuilds with `CFLAGS += -DSCRIPT` into `build-script/` and `mousetide_script.3dsx`.
 - Create: `3ds/source/shared.c`. A unity include of the shared rules, so the GBA front end is never compiled here: `#include "../../source/game.c"` and `#include "../../source/texts.c"`. Under `#ifdef SCRIPT` it also includes `../../tests/scenarios.c`.
 - Create: `tests/scenarios.h`, `tests/scenarios.c`. Move the game-only bodies of `set:mixed`, `set:mice`, `set:endnight`, `set:day=`, `set:moves=` and `set:boss` out of `tests/host_run.c` (lines 128–181). `host_run.c` then calls them.
-- Create: `3ds/source/app.c`. Main loop: `romfsInit`, `gfxInitDefault`, citro3d/citro2d init, a top and a bottom render target, system font, `aptMainLoop`. For now it draws "Holdfast" centred on both screens; Task 9 replaces the body.
+- Create: `3ds/source/app.c`. Main loop: `romfsInit`, `gfxInitDefault`, citro3d/citro2d init, a top and a bottom render target, system font, `aptMainLoop`. For now it draws "Mousetide" centred on both screens; Task 9 replaces the body.
 - Create: `3ds/source/script.h`, `3ds/source/script.c` (only built with `-DSCRIPT`).
 - Create: `3ds/tools/emu_run.sh`. Copies a script into the emulator SD card, runs the script build, waits for `done.txt`, then quits the emulator.
 - Create: `3ds/icon.png`. 48×48, exported by Task 6's generator. Until then a plain orange square made with `sips` is fine.
@@ -124,7 +124,7 @@ git commit -m "Move game texts to texts.c so the 3DS port can share them"
 
 **Interfaces:**
 - Produces, in `script.h` (all no-ops in normal builds):
-  - `void script_init(void);` loads `sdmc:/3ds/Holdfast/script.txt` if present.
+  - `void script_init(void);` loads `sdmc:/3ds/Mousetide/script.txt` if present.
   - `bool script_active(void);`
   - `uint32_t script_keys(uint32_t realKeysHeld);` returns the held 3DS `KEY_*` mask for this frame.
   - `void script_after_frame(Game *g);` handles `shot:` and `set:` tokens and `quit`.
@@ -134,27 +134,27 @@ git commit -m "Move game texts to texts.c so the 3DS port can share them"
   - keys `A B U D L R S E RT LT`: one-frame press; `RT`/`LT` map to `KEY_R`/`KEY_L`, `U D L R` to the D-pad
   - `shot:NAME`
   - the `set:` tokens above
-  - `quit`: writes `sdmc:/3ds/Holdfast/done.txt`
+  - `quit`: writes `sdmc:/3ds/Mousetide/done.txt`
 - Produces, in `scenarios.h`: `void scen_mixed(Game *g); void scen_mice(Game *g); void scen_endnight(Game *g); void scen_boss(Game *g);`
 
 - [ ] **Step 1: Write `scenarios.c` and repoint `host_run.c` to it.** Then rerun Task 2's reference script.
   - Expected: screenshots byte-identical to `build/ref_after`.
 - [ ] **Step 2: Write the skeleton `app.c` and `Makefile`, and build.**
   - Run: `cd 3ds && make`
-  - Expected: `holdfast.3dsx` and `holdfast.smdh` exist; no warnings with `-Wall`.
+  - Expected: `mousetide.3dsx` and `mousetide.smdh` exist; no warnings with `-Wall`.
 - [ ] **Step 3: Implement `shot:NAME` in `script.c`.**
   - After the frame is shown, read `gfxGetFramebuffer(GFX_TOP, GFX_LEFT, NULL, NULL)` (400×240) and `GFX_BOTTOM` (320×240).
-  - Write one 24-bit BMP, 400 wide and 480 high: top screen above, bottom screen centred below it on black. Save it to `sdmc:/3ds/Holdfast/shots/NAME.bmp`.
+  - Write one 24-bit BMP, 400 wide and 480 high: top screen above, bottom screen centred below it on black. Save it to `sdmc:/3ds/Mousetide/shots/NAME.bmp`.
   - Framebuffers are BGR8, column-major and rotated. The pixel at screen (x, y) is at byte `(x * 240 + (239 - y)) * 3`, ordered B, G, R. That is already BMP byte order.
 - [ ] **Step 4: Write `emu_run.sh <script-file> <out-dir>`.**
   - Source `3ds/tools/emu.env`.
-  - Copy the script to `$SDMC/3ds/Holdfast/script.txt`.
-  - Remove the old `done.txt` and shots, start `"$AZAHAR" holdfast_script.3dsx` in the background, and wait up to 60 s for `done.txt`.
+  - Copy the script to `$SDMC/3ds/Mousetide/script.txt`.
+  - Remove the old `done.txt` and shots, start `"$AZAHAR" mousetide_script.3dsx` in the background, and wait up to 60 s for `done.txt`.
   - Kill the emulator, then copy `shots/*.bmp` to `<out-dir>`.
   - Exit non-zero on timeout.
 - [ ] **Step 5: Verify script mode in the emulator.**
   - Run: `cd 3ds && make script && tools/emu_run.sh <(echo "w60 shot:boot quit") ../build/3ds_shots`, then `sips -s format png` the BMP.
-  - Expected: `boot.png` shows "Holdfast" on both screens. View it to confirm.
+  - Expected: `boot.png` shows "Mousetide" on both screens. View it to confirm.
 - [ ] **Step 6: Commit.**
 
 ```bash
@@ -272,7 +272,7 @@ git commit -m "3DS session: GBA game flow ported, platform-free, with tests"
 ```c
 #define SAVE3DS_MAGIC 0x44334648u   // "HF3D"
 #define SAVE3DS_VERSION 1
-#define SAVE3DS_PATH "sdmc:/3ds/Holdfast/save.dat"
+#define SAVE3DS_PATH "sdmc:/3ds/Mousetide/save.dat"
 enum { SAVE_OK, SAVE_MISSING, SAVE_DAMAGED };
 bool save3ds_write(const char *path, const Session *s);   // creates the folder; writes to path.tmp, then renames
 int  save3ds_read(const char *path, Session *s);          // fills settings, runs, hasGame and g; anything but SAVE_OK leaves session_init defaults
@@ -293,7 +293,7 @@ int  save3ds_read(const char *path, Session *s);          // fills settings, run
 - [ ] **Step 2: Run the tests and confirm they fail.**
   - Run: `make test3ds`
   - Expected: errors for the missing `save3ds_*` functions.
-- [ ] **Step 3: Implement `save3ds.c`.** Use `mkdir` for `sdmc:/3ds` and `sdmc:/3ds/Holdfast`, ignoring `EEXIST`. Write with `fopen` and `fwrite`, then `rename`.
+- [ ] **Step 3: Implement `save3ds.c`.** Use `mkdir` for `sdmc:/3ds` and `sdmc:/3ds/Mousetide`, ignoring `EEXIST`. Write with `fopen` and `fwrite`, then `rename`.
 - [ ] **Step 4: Run the tests and confirm they pass.**
   - Run: `make test3ds`
   - Expected: `all tests passed`.
@@ -309,8 +309,8 @@ git commit -m "3DS save file on the SD card, checked and written atomically"
 ### Task 6: Placeholder art: the existing drawings, exported smooth at 2×
 
 **Files:**
-- Create: `tools/asset-generator/Sources/Art3DS/main.swift`. It reuses the drawing code by sharing files with the GBA target: move `CatArt.swift`, `ObstacleArt.swift` and `PixelArt.swift` into a new library target `HoldfastArt` that both `GBAAssets` and `Art3DS` depend on. Without a full move it isn't shared.
-- Modify: `tools/asset-generator/Package.swift`. Add the `HoldfastArt` target (those three files plus `render`/`renderWH`/`Img`/`Px`, moved out of `GBAAssets/main.swift`) and the `Art3DS` executable.
+- Create: `tools/asset-generator/Sources/Art3DS/main.swift`. It reuses the drawing code by sharing files with the GBA target: move `CatArt.swift`, `ObstacleArt.swift` and `PixelArt.swift` into a new library target `GameArt` that both `GBAAssets` and `Art3DS` depend on. Without a full move it isn't shared.
+- Modify: `tools/asset-generator/Package.swift`. Add the `GameArt` target (those three files plus `render`/`renderWH`/`Img`/`Px`, moved out of `GBAAssets/main.swift`) and the `Art3DS` executable.
 - Create (generated, committed): `3ds/gfx/field.t3s`, `3ds/gfx/field/*.png`, `3ds/gfx/ui.t3s`, `3ds/gfx/ui/*.png`
 - Modify: root `Makefile`. Add `art3ds: cd tools/asset-generator && swift build -c release --product Art3DS && .build/release/Art3DS ../../3ds/gfx`.
 
@@ -504,7 +504,7 @@ git commit -m "3DS bottom screen: dashboard, cursor card and touch buttons"
     - the game-over screen lists the run
 - [ ] **Step 3: Check save and continue.**
   - Run a second script: `w30 shot:title2 quit`.
-  - Expected: `title2` shows Continue, because the first run's save points left a game on day ≥ 1 or a recorded run. Then check `$SDMC/3ds/Holdfast/save.dat` with a host helper: add a `--dump` mode to `build/test3ds` that prints `day`, `hasGame` and `runs`.
+  - Expected: `title2` shows Continue, because the first run's save points left a game on day ≥ 1 or a recorded run. Then check `$SDMC/3ds/Mousetide/save.dat` with a host helper: add a `--dump` mode to `build/test3ds` that prints `day`, `hasGame` and `runs`.
 - [ ] **Step 4: Run all tests.**
   - Run: `make test && make test3ds && make` (root), then `cd 3ds && make`.
   - Expected: everything passes and builds, and the GBA ROM still builds.
@@ -515,8 +515,8 @@ git add 3ds tests Makefile
 git commit -m "3DS milestone 1: playable run with placeholder art, dashboard, menus and saving"
 ```
 
-Give the owner `3ds/holdfast.3dsx` (SendUserFile) with this checklist for the console:
-1. Copy the file to the SD card at `/3ds/holdfast.3dsx` and start it from the Homebrew Launcher.
+Give the owner `3ds/mousetide.3dsx` (SendUserFile) with this checklist for the console:
+1. Copy the file to the SD card at `/3ds/mousetide.3dsx` and start it from the Homebrew Launcher.
 2. Play one day: move tiles, undo once, and hold B on a cat.
 3. Start the night with R R and once with the touch button. Change the speed with A and with the touch buttons.
 4. Quit from the HOME menu during the day, restart, and Continue. The game should be where you left it.

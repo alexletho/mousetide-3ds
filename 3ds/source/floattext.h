@@ -1,7 +1,7 @@
 // Short words floating up over the top-screen field: a move bonus at its cell, an event's name, the Earthquake.
 // Platform-free (host-tested); fieldview.c draws them. A word rises FLOAT_RISE px and fades over FLOAT_LIFE frames.
-#ifndef HOLDFAST_FLOATTEXT_H
-#define HOLDFAST_FLOATTEXT_H
+#ifndef GAME_FLOATTEXT_H
+#define GAME_FLOATTEXT_H
 
 #include <stdint.h>
 

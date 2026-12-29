@@ -1,6 +1,6 @@
 // The GBA's music tables (music_data.c), shared with the synth. Types as in source/music.c, with stdint names.
-#ifndef HOLDFAST_MUSIC_DATA_H
-#define HOLDFAST_MUSIC_DATA_H
+#ifndef GAME_MUSIC_DATA_H
+#define GAME_MUSIC_DATA_H
 
 #include <stdint.h>
 #include "music.h"

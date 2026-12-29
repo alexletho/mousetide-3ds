@@ -1,4 +1,4 @@
-// Sound effects for Holdfast on the GBA's built-in (DMG) sound channels.
+// Sound effects for Mousetide on the GBA's built-in (DMG) sound channels.
 //   channel 3: wave table with a smooth sine-like wave: the soft lead voice for melodies and UI
 //   channels 1 and 2: square waves at 50% duty (the softest square), quieter, for harmony and accents
 //   channel 4: noise, for whooshes, thuds and puffs

@@ -2,8 +2,8 @@
 // (coach_once, coach_force, coach_enemy_tips, coach_build, coach_show_next, coach_update), logic only: the
 // bubble and the spotlight are drawn from Coach and coach_spot by the app.
 // Tips are modal: while one shows (Coach.active) day and night input go only to the coach and the night does not step.
-#ifndef HOLDFAST_COACH_H
-#define HOLDFAST_COACH_H
+#ifndef GAME_COACH_H
+#define GAME_COACH_H
 
 #include <stdint.h>
 #include <stdbool.h>

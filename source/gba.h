@@ -1,7 +1,7 @@
 // Minimal GBA hardware definitions (no library needed).
 // Build with -DHOST_CHECK to type-check on a desktop compiler: registers then point at dummy memory.
-#ifndef HOLDFAST_GBA_H
-#define HOLDFAST_GBA_H
+#ifndef GAME_GBA_H
+#define GAME_GBA_H
 #include <stdint.h>
 
 typedef uint8_t u8; typedef uint16_t u16; typedef uint32_t u32;

@@ -1,4 +1,4 @@
-# Holdfast for 3DS, milestone 3: effects — design
+# Mousetide for 3DS, milestone 3: effects — design
 
 Date: 2026-12-05. Status: draft for the owner's approval.
 Parent design: `docs/superpowers/specs/2026-12-03-3ds-port-design.md` (approved). This document narrows its "Effects" milestone; where the two disagree, this one wins for milestone 3 only.
@@ -36,7 +36,7 @@ From the parent design, unchanged: **animation that hurts readability**, **slowd
 ## Constraints
 
 - **Git (owner's instruction):** no commits, no new branch, no merge, no push. All milestone 3 work stays as uncommitted changes in the working tree on top of `3ds-milestone-2` (`cd1cc1b`). For review and undo, each step's diff is saved as a patch file in a git-ignored folder (`.superpowers/`); a step is backed out by reverse-applying its patch.
-- Everything else from milestone 2 still binds: 3DS only, never touch `../Holdfast` or `../HoldfastCore`; the art tool's `Sources/HoldfastCore` and `Sources/HoldfastArt` are read-only (new Swift in `Sources/Art3DS`); `make test` stays green and the GBA ROM unchanged; build with `3ds/tools/build.sh` (and `script`), host tests with `make test3ds`, art with `make art3ds`.
+- Everything else from milestone 2 still binds: 3DS only, never touch the iOS projects; the art tool's `Sources/GameCore` and `Sources/GameArt` are read-only (new Swift in `Sources/Art3DS`); `make test` stays green and the GBA ROM unchanged; build with `3ds/tools/build.sh` (and `script`), host tests with `make test3ds`, art with `make art3ds`.
 - **Idle setting:** the owner's choice "blinking only" for idle stays the default. Ambient effects that are idle-like (fireflies, glints, shimmer, lantern flicker) follow the same `idleFull` switch; effects caused by events (shots, deaths, merges, wall hits, weather of the current event) always play.
 - **Drawing budget:** citro2d is set up for 8,192 objects per frame; the worst milestone 2 night already uses about 4,500. Effects share what is left under a fixed cap (builder picks the number, leaving a safety margin) with a strict order of who gives way first: ambient weather particles, then decorative particles (sparks, confetti, coin glints), then flipbooks, then glows. Shots, mice and cats are never cut.
 - **Frame time:** the worst case (240-mouse night at 4x with Storm or Festival, plus a Rat King burst) must stay under 14 ms CPU in the emulator's frame-time readout; the gallery crowd page and the night readout from milestone 2 are the measuring tools.

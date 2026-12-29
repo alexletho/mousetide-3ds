@@ -1,7 +1,7 @@
 // The 3DS bottom screen: the dashboard (day, hearts, moves, what the cursor is on, what is next in the wall,
 // night progress) and the touch buttons. Layout and wording are in dash_text.c; this file only draws.
-#ifndef HOLDFAST_DASH_H
-#define HOLDFAST_DASH_H
+#ifndef GAME_DASH_H
+#define GAME_DASH_H
 
 #include <stdint.h>
 #include <citro2d.h>
@@ -21,6 +21,6 @@ void dash_exit(void);
 enum { DASH_ICON_HEART, DASH_ICON_MOVES, DASH_ICON_SUN, DASH_ICON_MOON };
 void dash_rrect(float x, float y, float w, float h, float r, uint32_t color);   // a solid rounded rectangle (opaque colours only)
 void dash_icon(int icon, float x, float y, float size);                         // a DASH_ICON_* drawn size x size with its top-left at (x, y)
-void dash_logo(float x, float y);                                               // the Holdfast logo, 300 x 90, top-left at (x, y)
+void dash_logo(float x, float y);                                               // the Mousetide logo, 300 x 90, top-left at (x, y)
 
 #endif

@@ -2,8 +2,8 @@
 // the LFSR noise voice) and its three-voice background music (Direct Sound A), rendered as 32 kHz stereo.
 // Ports source/sfx.c and source/music.c: same notes, envelopes, slides, echo, vibrato, priorities, tempo and fades.
 // No malloc, no platform calls; audio.c (Task 3) drives it.
-#ifndef HOLDFAST_SYNTH_H
-#define HOLDFAST_SYNTH_H
+#ifndef GAME_SYNTH_H
+#define GAME_SYNTH_H
 
 #include <stdbool.h>
 #include <stdint.h>

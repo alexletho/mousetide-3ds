@@ -1,7 +1,7 @@
 // The effects layer's platform-free core: a fixed particle pool with priority give-way, a ring of flipbook
 // animations, and screen shake. Everything is a pure function of the frame number and a seed (host-tested).
-#ifndef HOLDFAST_FX_H
-#define HOLDFAST_FX_H
+#ifndef GAME_FX_H
+#define GAME_FX_H
 
 #include <stdbool.h>
 #include <stdint.h>

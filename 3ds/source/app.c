@@ -1,4 +1,4 @@
-// Holdfast for the 3DS: front end (libctru + citro2d) around the shared rules in game.c. This file is the loop
+// Mousetide for the 3DS: front end (libctru + citro2d) around the shared rules in game.c. This file is the loop
 // and the platform glue; the game flow is in session.c, the screens in fieldview.c, dash.c and menus.c.
 #include <3ds.h>
 #include <citro2d.h>
@@ -167,7 +167,7 @@ int main(void) {
     bool stressDone = false, stressWritten = false;
     u64 loopPrev = 0;   // the previous pass's top tick (0: none yet)
 #else
-    save3ds_read(SAVE3DS_PATH, &sess);   // settings, best runs and the run in progress; defaults if none
+    save3ds_read_or_old(SAVE3DS_PATH, SAVE3DS_OLD_PATH, &sess);   // settings, best runs and the run in progress; defaults if none
     session_title(&sess);
 #endif
     script_init();
@@ -232,8 +232,8 @@ int main(void) {
             if (stress_after(&stress, &sess, &sf, &sa)) {
                 static char report[4096];
                 int n = stress_report(&stress, report, sizeof report, __DATE__ " " __TIME__, FX_CAP, sa.ok);
-                mkdir("sdmc:/3ds", 0777); mkdir("sdmc:/3ds/Holdfast", 0777);
-                stressWritten = save3ds_write_bytes("sdmc:/3ds/Holdfast/stress.txt", (const unsigned char *)report, (size_t)n);
+                mkdir("sdmc:/3ds", 0777); mkdir(GAME_DIR, 0777);
+                stressWritten = save3ds_write_bytes(GAME_DIR "/stress.txt", (const unsigned char *)report, (size_t)n);
                 stressDone = true;
                 session_title(&sess);   // the night is over: the title is idle
             }

@@ -1,10 +1,14 @@
-# Holdfast
+# Mousetide
 
-A match-3 tower defense game for the Nintendo 3DS and 2DS: **cats vs mice**. It is a port of the Game Boy Advance version (alexletho/holdfast-gba), with the same rules, redrawn art, both screens and touch controls.
+A match-3 tower defense game for the Nintendo 3DS and 2DS: **cats vs mice**. It is a port of the Game Boy Advance version (alexletho/mousetide-gba), with the same rules, redrawn art, both screens and touch controls.
 
 By day you push tiles around to build cats. At night mice swim up from the sea, and your cats have to hold the cattery wall. How many days can you last?
 
-<img width="800" height="480" alt="image" src="https://github.com/user-attachments/assets/2e039cd6-c96d-4e11-8719-b44be29cc0ba" />
+<p>
+  <img src="docs/day.png" width="32%" alt="Building cats by day">
+  <img src="docs/night.png" width="32%" alt="Mice attacking on a stormy night">
+  <img src="docs/reward.png" width="32%" alt="Choosing a reward after beating the Rat King">
+</p>
 
 It runs on a 3DS or 2DS with custom firmware (as a `.cia` from the home menu, or a `.3dsx` from the Homebrew Launcher) and in 3DS emulators such as Azahar.
 
@@ -30,18 +34,18 @@ It runs on a 3DS or 2DS with custom firmware (as a `.cia` from the home menu, or
 | START | Menu |
 | Touch screen | Undo, Start night, Menu, night speed, rewards and every menu item |
 
-The game saves to the SD card (`/3ds/Holdfast/`). There's a full *How to Play* guide on the title screen.
+The game saves to the SD card (`/3ds/Mousetide/`). There's a full *How to Play* guide on the title screen.
 
 ## Building
 
 You need [devkitPro](https://devkitpro.org/wiki/Getting_Started) with the 3DS packages (`3ds-dev`: devkitARM, libctru, citro2d), installed in `/opt/devkitpro`. Then run:
 
 ```sh
-3ds/tools/build.sh        # builds 3ds/holdfast.3dsx
-3ds/tools/build.sh cia    # also packs 3ds/holdfast.cia for the home menu
+3ds/tools/build.sh        # builds 3ds/mousetide.3dsx
+3ds/tools/build.sh cia    # also packs 3ds/mousetide.cia for the home menu
 ```
 
-The `.cia` also needs [makerom](https://github.com/3DSGuy/Project_CTR) and [bannertool](https://github.com/diasurgical/bannertool); the script looks for them in `~/Library/Application Support/holdfast-3ds-tools` (or `$HOLDFAST_3DS_TOOLS`), then on the `PATH`. The script also works from a folder whose path has spaces.
+The `.cia` also needs [makerom](https://github.com/3DSGuy/Project_CTR) and [bannertool](https://github.com/diasurgical/bannertool); the script looks for them in `~/Library/Application Support/cats-vs-mice-3ds-tools` (or `$GAME_3DS_TOOLS`), then on the `PATH`. The script also works from a folder whose path has spaces.
 
 ### Tests and tools (run on your computer, with a C compiler)
 
@@ -70,7 +74,7 @@ The sprite sheets are in `3ds/gfx` (built into the app by devkitPro's `tex3ds`),
 
 ## Credits and legal
 
-Holdfast is an independent fan-made homebrew game. All of its code, pixel art, text font, sound effects and music were made for this project. The rules are inspired by match-3 tower defense games such as *Draggy Towers*, but Holdfast uses none of their assets, names or code, and is not affiliated with or endorsed by their makers.
+Mousetide is an independent fan-made homebrew game. All of its code, pixel art, text font, sound effects and music were made for this project. The rules are inspired by match-3 tower defense games such as *Draggy Towers*, but Mousetide uses none of their assets, names or code, and is not affiliated with or endorsed by their makers.
 
 Nintendo 3DS, Nintendo 2DS and Game Boy Advance are trademarks of Nintendo. This project is not affiliated with or endorsed by Nintendo. The repository contains no Nintendo code or data.
 

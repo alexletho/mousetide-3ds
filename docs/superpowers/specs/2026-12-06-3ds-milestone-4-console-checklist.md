@@ -1,31 +1,31 @@
-# Holdfast 3DS, milestone 4: what to check on the real console
+# Mousetide 3DS, milestone 4: what to check on the real console
 
 For the New 2DS XL. None of this could be checked in the emulator, which has no sound chip firmware, so everything about sound is new to
 the console. Do the steps in order. After each one, note "ok" or what looked wrong. Send me the notes, the numbers in steps 8 and 22,
 and `stress.txt`.
 
-Files: the normal game is `holdfast.3dsx`. The test build for frame times is `holdfast_script.3dsx` (run it with no `script.txt` on the
-card and it plays like the game, with timing numbers on the title and day screens). The stress test is `holdfast_stress.3dsx`.
+Files: the normal game is `mousetide.3dsx`. The test build for frame times is `mousetide_script.3dsx` (run it with no `script.txt` on the
+card and it plays like the game, with timing numbers on the title and day screens). The stress test is `mousetide_stress.3dsx`.
 
 ## Installing the .cia (home-menu version)
 
-`holdfast.cia` is the same game as `holdfast.3dsx`, installed to the HOME Menu with its own icon and banner. Both versions
-use the same save (`sd:/3ds/Holdfast/save.dat`), so a run started in one continues in the other. Do steps C1-C4 once; the
+`mousetide.cia` is the same game as `mousetide.3dsx`, installed to the HOME Menu with its own icon and banner. Both versions
+use the same save (`sd:/3ds/Mousetide/save.dat`), so a run started in one continues in the other. Do steps C1-C4 once; the
 rest of the checklist works with either version (the frame-time and stress builds stay `.3dsx`).
 
-C1. Copy `holdfast.cia` to the SD card (anywhere, e.g. `sd:/cia/`). Start FBI from the Homebrew Launcher, choose SD, find the
+C1. Copy `mousetide.cia` to the SD card (anywhere, e.g. `sd:/cia/`). Start FBI from the Homebrew Launcher, choose SD, find the
     file and choose "Install CIA". Look for: it finishes with no error.
-C2. Go to the HOME Menu. Look for: a Holdfast icon (it may sit at the end of the icon grid). Select it once without starting it:
-    the top screen shows the banner (the Holdfast logo over the field) and a short bit of the day tune plays.
+C2. Go to the HOME Menu. Look for: a Mousetide icon (it may sit at the end of the icon grid). Select it once without starting it:
+    the top screen shows the banner (the Mousetide logo over the field) and a short bit of the day tune plays.
 C3. Start it from the HOME Menu. Look for: the title screen as with the `.3dsx`, sound and music working (step 8's readout
     applies here too), and your saved run under Continue if you have one.
 C4. Press HOME and close it from the HOME Menu, then start it again. Look for: no crash, Continue brings the run back.
-    To remove it later: System Settings, Data Management, Nintendo 3DS, Software, Holdfast, Delete (or FBI, Titles).
+    To remove it later: System Settings, Data Management, Nintendo 3DS, Software, Mousetide, Delete (or FBI, Titles).
 
 ## Start
 
-1. Copy `holdfast.3dsx`, `holdfast_script.3dsx` and `holdfast_stress.3dsx` to `sd:/3ds/`. Start `holdfast.3dsx` from the Homebrew Launcher.
-   Look for: the title with the Holdfast logo on the top screen, the six buttons on the bottom screen, no crash.
+1. Copy `mousetide.3dsx`, `mousetide_script.3dsx` and `mousetide_stress.3dsx` to `sd:/3ds/`. Start `mousetide.3dsx` from the Homebrew Launcher.
+   Look for: the title with the Mousetide logo on the top screen, the six buttons on the bottom screen, no crash.
 2. Every title button by touch: How to play, Tips, Sound, Music, New game, and (with a run saved) Continue. Look for: each button does
    what its label says, and the label changes (Tips: on/off, Sound: on/off, Music: on/off). The D-pad and A do the same things.
 
@@ -68,7 +68,7 @@ C4. Press HOME and close it from the HOME Menu, then start it again. Look for: n
 
 ## Tips (the coach)
 
-15. On the title set Tips to off, then back to on (that brings the tips back without touching your saved run), or copy `sd:/3ds/Holdfast/save.dat` somewhere safe and delete it for a true fresh start, and start a new game. Look for: the guide appears on the
+15. On the title set Tips to off, then back to on (that brings the tips back without touching your saved run), or copy `sd:/3ds/Mousetide/save.dat` somewhere safe and delete it for a true fresh start, and start a new game. Look for: the guide appears on the
     bottom screen, text types out, the top-screen field is spotlit where it matters (a door, the water lane, a cat's range). Dismiss
     with the touch Next button and with A; turn tips off with the touch Tips off button (and with SELECT). Look for: Next skips the
     typing first, then goes to the next tip; Tips off ends all tips for good; an event announcement ("This week: Storm") still
@@ -92,15 +92,15 @@ C4. Press HOME and close it from the HOME Menu, then start it again. Look for: n
 20. How it looks and feels at night: play a real night at 4x, and if you can, a Storm week or a Rat King night. Look for: the game keeps
     moving smoothly, no stutter when the Rat King bursts, rain and particles readable, cats and mice never hidden. (The frame times for the
     worst case come from the stress test in step 22; the shipped game shows no timing numbers.)
-21. The title's frame time: start `holdfast_script.3dsx` (no `script.txt` on the card). The title shows "Frame: CPU x ms   GPU y ms" at the bottom.
+21. The title's frame time: start `mousetide_script.3dsx` (no `script.txt` on the card). The title shows "Frame: CPU x ms   GPU y ms" at the bottom.
     The emulator reads 4.0 to 4.6 ms. Send the numbers you see on the title (with no run, and with a run to continue) and on a day.
     Anything near 8 ms or more means the title's logo is too heavy.
 
 ## The stress test
 
-22. Quit the game. Run `holdfast_stress.3dsx`. It plays a scripted worst case for about 80 s (day 70, a full board, 240 mice, Storm at 1x, 2x
+22. Quit the game. Run `mousetide_stress.3dsx`. It plays a scripted worst case for about 80 s (day 70, a full board, 240 mice, Storm at 1x, 2x
     and 4x, then Festival at 4x with its confetti and lanterns, a Rat King burst every 5 s, sound and music on) and then shows "Stress test done — send
-    stress.txt" on the bottom screen. Do not touch the console during the run: the keys and touches are ignored, but the HOME button works. It does not touch your save. To leave it, press HOME, then choose Close (HOME only suspends it; the title shows underneath, do not play on). Running it again overwrites `stress.txt`. If it says "Could not write stress.txt", the card is full or locked: tell me. Take `sd:/3ds/Holdfast/stress.txt` off the card and send it to me.
+    stress.txt" on the bottom screen. Do not touch the console during the run: the keys and touches are ignored, but the HOME button works. It does not touch your save. To leave it, press HOME, then choose Close (HOME only suspends it; the title shows underneath, do not play on). Running it again overwrites `stress.txt`. If it says "Could not write stress.txt", the card is full or locked: tell me. Take `sd:/3ds/Mousetide/stress.txt` off the card and send it to me.
     The report has, per phase, these lines (all in ms for one frame):
     - `logic`: input, the game's own step (the night steps), the effects and weather, audio and save calls: everything before drawing starts.
     - `draw`: building the draw commands (citro3d's processing time).

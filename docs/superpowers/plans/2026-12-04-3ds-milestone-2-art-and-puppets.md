@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- 3DS only. Never touch the iOS projects (`../Holdfast`, `../HoldfastCore`). The art tool's own `Sources/HoldfastCore` and `Sources/HoldfastArt` folders are read-only: new Swift goes in `Sources/Art3DS`.
+- 3DS only. Never touch the iOS projects. The art tool's own `Sources/GameCore` and `Sources/GameArt` folders are read-only: new Swift goes in `Sources/Art3DS`.
 - The GBA build must keep producing the same ROM behavior and passing its tests: `make` and `make test` stay green; `source/game.c`/`game.h` are not changed by this plan.
 - Work on branch `3ds-milestone-2`, created from `3ds-m2-art-sample`. Never merge into `main`, never push.
 - Build the 3DS with `3ds/tools/build.sh` (and `3ds/tools/build.sh script` for the emulator build), never devkitPro make directly (the repo path has spaces). Host tests: `make test3ds`. Art: `make art3ds` (set `ART3DS_PREVIEW=<png>` for a preview sheet).
@@ -20,7 +20,7 @@
 - Families and colours: Tower Cat orange, Gun Cat green, Archer Cat purple, Ice Cat blue, Chest gold. Raw tiles: yarn, catnip, feather, ice cube, coin. Mice: Mouse, Shrew (smaller, faster), Rat (armoured), Rat King (big, crowned).
 - Idle: blinking only by default (the owner's choice for the GBA cats); `Session.idleFull` turns on full idle (breathing, tails, ears, shimmer, bob). Event reactions (shots, hits, flinch, cheer, pops) play in both modes.
 - Anti-goals, verbatim from the spec: "Animation that hurts readability"; "Slowdown at night"; "A board that moves in lockstep" (every puppet takes its timing from a seed: its tile or mouse id); "Anything copied".
-- Steady 60 fps on the New 2DS XL; the 3DS holds 240 mice at once (`MAX_ENEMIES` under `HOLDFAST_3DS`).
+- Steady 60 fps on the New 2DS XL; the 3DS holds 240 mice at once (`MAX_ENEMIES` under `GAME_3DS`).
 - Effects (particles, flipbook poofs and splashes, glows that are not parts, screen shake, weather, muzzle smoke beyond a part) are milestone 3; menus, title logo, dashboard art and audio are milestone 4. Where a design line below mentions one, this milestone draws only the puppet's own motion.
 - Commits end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 

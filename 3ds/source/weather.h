@@ -1,7 +1,7 @@
 // The weekly event's weather: what the event looks like beyond the rules (rain, lightning). Platform-free; a pure
 // function of the frame number and the seed. Every event has its look: particles, props the view draws, a fog strength per row and the Full Moon's light.
-#ifndef HOLDFAST_WEATHER_H
-#define HOLDFAST_WEATHER_H
+#ifndef GAME_WEATHER_H
+#define GAME_WEATHER_H
 
 #include <stdbool.h>
 #include <stdint.h>

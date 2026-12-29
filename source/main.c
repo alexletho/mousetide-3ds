@@ -1,10 +1,11 @@
-// Holdfast for Game Boy Advance.
+// Mousetide for Game Boy Advance.
 // Screen 240x160: castle wall on top, tiles fall down, mice come up from the sea.
 //   24-px cells, touching: 7 columns at x 32 + 24*col (the board is x 32-199)
 //   wall row y 0-15, board rows at y 16 + 24*row (5 rows), then the shore ledge and the iceberg lane (y 136-159);
 //   mice swim up from below the screen's bottom edge.
 //   side panels: stats on the left (text columns 0-3), hints / mice left / Rat King health on the right (25-29).
 //   text rows 0 and 19: a message bar (bottom by day, top at night or with the cursor in the sea).
+#include "name.h"
 #include "gba.h"
 #include "game.h"
 #include "assets.h"
@@ -1696,7 +1697,7 @@ enum { TI_CONTINUE, TI_NEW, TI_HELP, TI_TIPS, TI_SOUND, TI_MUSIC, TITLE_ITEMS };
 static void draw_title(void) {
     clear_map(SB_TEXT); clear_map(SB_BOARD); clear_map(SB_WALL);
     fill_map(SB_BACK, BGT_SOLID(SOLID_SKY));
-    tcenter(1, "H O L D F A S T", TS_ACCENT);
+    tcenter(1, TITLE_TEXT, TS_ACCENT);
     tcenter(2, "Match-3 Tower Defense", TS_WHITE);
     tcenter(4, "Scores to Beat", TS_ACCENT);
     // Merge rivals and the player's best runs.

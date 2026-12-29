@@ -1,8 +1,8 @@
-// Holdfast game flow for the 3DS front end: the GBA's main.c without drawing, sound playback or coach tips.
+// Mousetide game flow for the 3DS front end: the GBA's main.c without drawing, sound playback or coach tips.
 // Platform-free: the app feeds one Input per 1/60 s frame and reads back the screen, messages, queued sounds
 // and combat events. Settings and the run live here; the app saves them when wantSave is set.
-#ifndef HOLDFAST_SESSION_H
-#define HOLDFAST_SESSION_H
+#ifndef GAME_SESSION_H
+#define GAME_SESSION_H
 
 #include <stdint.h>
 #include <stdbool.h>

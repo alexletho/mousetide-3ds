@@ -1,7 +1,7 @@
 // What the 3DS bottom screen says and where its touch buttons sit. Platform-free so the host tests can check it;
 // dash.c does the drawing.
-#ifndef HOLDFAST_DASH_TEXT_H
-#define HOLDFAST_DASH_TEXT_H
+#ifndef GAME_DASH_TEXT_H
+#define GAME_DASH_TEXT_H
 
 #include <stdint.h>
 #include "session.h"

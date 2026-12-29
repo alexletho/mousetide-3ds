@@ -1,8 +1,8 @@
 // What each puppet does, frame by frame: idle, each cat family's shot, the merge pop, a chest's lid, the raw tiles'
 // sway, glint and turn, a mouse's scurry, the guide's blink, bob and talk.
 // Platform-free (host-tested). Every puppet gets its own random-looking timing from a seed (its tile or mouse id).
-#ifndef HOLDFAST_PUPPET_H
-#define HOLDFAST_PUPPET_H
+#ifndef GAME_PUPPET_H
+#define GAME_PUPPET_H
 
 #include "game.h"
 #include "rig.h"

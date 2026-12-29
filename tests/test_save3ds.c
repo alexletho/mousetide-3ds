@@ -301,7 +301,30 @@ static void test_save_encode_is_a_snapshot(void) {
     CHECK(save3ds_read(P, &B) == SAVE_OK && B.g.day == oldDay, "the file holds the day at encode time");
 }
 
+// The game was renamed: a save in the old folder still loads until there is one in the new folder.
+static void test_save_from_old_folder(void) {
+    const char *now = "build/t_newname/save.dat", *old = "build/t_oldname/save.dat";
+    remove(now); remove("build/t_newname/save.dat.tmp"); remove(old); remove("build/t_oldname/save.dat.tmp");
+    make_session(&B);
+    CHECK(save3ds_read_or_old(now, old, &B) == SAVE_MISSING, "no save in either folder");
+    make_session(&A);
+    A.g.day = 42;
+    CHECK(save3ds_write(old, &A), "write the old save");
+    make_session(&B);
+    CHECK(save3ds_read_or_old(now, old, &B) == SAVE_OK && B.g.day == 42 && B.hasGame == A.hasGame, "the old save loads");
+    B.g.day = 43;
+    CHECK(save3ds_write(now, &B), "the next save goes to the new folder");
+    make_session(&D);
+    CHECK(save3ds_read_or_old(now, old, &D) == SAVE_OK && D.g.day == 43, "the new save wins");
+    make_session(&D);
+    CHECK(save3ds_read(old, &D) == SAVE_OK && D.g.day == 42, "the old save is untouched");
+    spit(now, 0);
+    CHECK(save3ds_read_or_old(now, old, &D) == SAVE_DAMAGED, "a damaged new save does not bring the old run back");
+    remove(now); remove(old);
+}
+
 int test_save3ds_run(void) {
+    test_save_from_old_folder();
     test_save_encode_matches_write();
     test_save_encode_is_a_snapshot();
     test_save_round_trip();

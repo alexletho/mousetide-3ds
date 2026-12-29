@@ -1,7 +1,7 @@
 // What the night remembers for the screen: each cat's last shot and the side it faced, and the mice still fading out
 // after dying or biting the wall. Fed with each frame's combat events (Session.night); platform-free (host-tested).
-#ifndef HOLDFAST_NIGHTANIM_H
-#define HOLDFAST_NIGHTANIM_H
+#ifndef GAME_NIGHTANIM_H
+#define GAME_NIGHTANIM_H
 
 #include <stdbool.h>
 #include <stdint.h>

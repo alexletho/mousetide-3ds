@@ -1,7 +1,7 @@
 // Where things sit on the 3DS top screen (400x240). Platform-free so the host tests can check it.
 // The board is 7 columns x 5 rows of 32 px cells with the wall above it and the shore and sea below.
-#ifndef HOLDFAST_LAYOUT_H
-#define HOLDFAST_LAYOUT_H
+#ifndef GAME_LAYOUT_H
+#define GAME_LAYOUT_H
 
 #include <stdint.h>
 #include "game.h"

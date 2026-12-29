@@ -1,11 +1,11 @@
-# makerom settings for holdfast.cia (`3ds/tools/build.sh cia`). The usual homebrew application layout: an unencrypted
+# makerom settings for the .cia (`3ds/tools/build.sh cia`). The usual homebrew application layout: an unencrypted
 # title installed to the SD card, its own RomFS (the same romfs/ the .3dsx embeds), SD card access for save.dat and
 # stress.txt, and the New 3DS extras the game uses (804 MHz, L2 cache, the second application core for the audio thread).
 # The unique id is in the 0xF0000-0xFFFFF range kept for homebrew, so it cannot clash with a real title.
 
 BasicInfo:
-  Title                   : Holdfast
-  ProductCode             : CTR-H-HLDF
+  Title                   : Mousetide
+  ProductCode             : CTR-H-CMTD
   Logo                    : Homebrew
 
 RomFs:
